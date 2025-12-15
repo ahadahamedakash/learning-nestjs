@@ -12,9 +12,8 @@ export class AuthService {
     console.log(registerUserDto);
 
     const saltRounds = 10;
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call
     const hash = await bcrypt.hash(registerUserDto.password, saltRounds);
-    // 1/13/25
+    // 1/35/11
     // LOGIC FOR USER REGISTER
     /*
      * 1. CHECK IF EMAIL ALREADY EXIST
@@ -23,7 +22,13 @@ export class AuthService {
      * 4. GENERATE JWT TOKEN
      * 5. SEND TOKEN IN RESPONSE
      */
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
-    return this.userService.createUser({ ...registerUserDto, password: hash });
+    const user = await this.userService.createUser({
+      ...registerUserDto,
+      password: hash,
+    });
+
+    console.log(user);
+
+    return user;
   }
 }

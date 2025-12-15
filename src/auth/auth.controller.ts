@@ -15,9 +15,9 @@ export class AuthController {
   }
 
   @Post('register')
-  register(@Body() registerUserDto: RegisterDto) {
+  async register(@Body() registerUserDto: RegisterDto) {
     // LOGIC FOR USER REGISTER
-    const result = this.authService.registerUser(registerUserDto);
-    return result;
+    const createdUser = await this.authService.registerUser(registerUserDto);
+    return createdUser;
   }
 }
